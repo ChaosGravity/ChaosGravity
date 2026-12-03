@@ -35,6 +35,7 @@ xmlns:tools="http://schemas.android.com/tools">
             android:exported="true"     
 			android:directBootAware="true"
 			android:showWhenLocked="true"
+			android:launchMode="singleInstance"
             android:screenOrientation="portrait"
             android:excludeFromRecents="true"
 			android:theme="@android:style/Theme.Translucent.NoTitleBar">	
