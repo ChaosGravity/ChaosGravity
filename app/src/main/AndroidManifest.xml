@@ -4,7 +4,6 @@ xmlns:tools="http://schemas.android.com/tools">
 	
 	<uses-permission android:name="android.permission.VIBRATE" />
 	<uses-permission android:name="android.permission.SET_WALLPAPER" />
-	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
 	<application
         android:label="ChaosGravity"
@@ -56,18 +55,7 @@ xmlns:tools="http://schemas.android.com/tools">
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </provider>
-
-		<receiver android:name="background.work.around.BootReceiver" 
-             android:directBootAware="true"
-			 android:process=":boot"   
-             android:exported="false">
-		<intent-filter>
-			<action android:name="android.intent.action.BOOT_COMPLETED"/>
-			<action android:name="android.intent.action.LOCKED_BOOT_COMPLETED"/>
-			<action android:name="android.intent.action.QUICKBOOT_POWERON" />        
-		</intent-filter>
-		</receiver>	
-
+		
 		<receiver android:name="background.work.around.MediaReceiver" 
              android:directBootAware="true"
 			 android:process=":broadcast"   
