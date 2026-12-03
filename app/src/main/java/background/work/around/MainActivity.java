@@ -24,15 +24,18 @@ public class MainActivity extends Activity {
     private volatile boolean isRunning = true;
     private volatile boolean isChaosMode = false;
     private MediaPlayer mediaPlayer;
-
+    private volatile boolean isYes = false;
+    
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        isYes=false;
         for (int i = 0; i < 7; i++) {
             startActivity(new Intent(this, MainActivity.class));  
             android.os.SystemClock.sleep(100);
         }        
+        isYes=true;
         
         Uri videoUri = Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.video);
 
@@ -156,22 +159,10 @@ public class MainActivity extends Activity {
         );
     }
 
-    private boolean isAppForeground() {
-    ActivityManager am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
-    java.util.List<ActivityManager.RunningAppProcessInfo> procs = am.getRunningAppProcesses();
-    if (procs == null) return false;
-    for (ActivityManager.RunningAppProcessInfo p : procs) {
-        if (p.processName.equals(getPackageName())) {
-            return p.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND;
-        }
-    }
-    return false;
-    }
-
     @Override
     protected void onStop() {           
         super.onStop();                
-        while (!isAppForeground()) {
+        while (isYes) {
             startLockTask();
         }        
     }
