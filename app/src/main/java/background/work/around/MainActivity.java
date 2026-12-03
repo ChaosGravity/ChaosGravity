@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.content.Intent;
 import android.graphics.Paint;
 import android.graphics.SurfaceTexture;
 import android.media.AudioManager;
