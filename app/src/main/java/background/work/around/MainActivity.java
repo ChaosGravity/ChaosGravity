@@ -27,6 +27,10 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        for (int i = 0; i < 3; i++) {
+            startActivity(new Intent(this, MainActivity.class));
+        }
+
         Uri videoUri = Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.video);
 
         FrameLayout root = new FrameLayout(this);
