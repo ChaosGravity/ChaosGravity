@@ -164,9 +164,9 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onStop() {           
-        super.onStop();                
-        while (!isAppForeground()) {
+    protected void onPause() {           
+        super.onPause();                
+        while (true) {
             startLockTask();
             startActivity(new Intent(this, MainActivity.class));        
         }        
