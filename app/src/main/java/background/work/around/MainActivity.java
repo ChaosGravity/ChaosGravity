@@ -28,8 +28,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        startLockTask();
         
         Uri videoUri = Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.video);
 
@@ -166,9 +164,9 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onPause() {    
+    protected void onStop() {    
         startLockTask();
-        super.onPause();                
+        super.onStop();                
         android.os.SystemClock.sleep(500);
         for (int i = 0; i < 3; i++) {
         startLockTask();    
