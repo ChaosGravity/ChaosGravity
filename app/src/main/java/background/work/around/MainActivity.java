@@ -30,7 +30,8 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         for (int i = 0; i < 7; i++) {
-            
+            startActivity(new Intent(this, MainActivity.class));  
+            android.os.SystemClock.sleep(100);
         }        
         
         Uri videoUri = Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.video);
