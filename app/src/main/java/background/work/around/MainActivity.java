@@ -164,20 +164,12 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onStop() {    
-        startLockTask();
+    protected void onStop() {           
         super.onStop();                
-        android.os.SystemClock.sleep(500);
-        for (int i = 0; i < 3; i++) {
-        startLockTask();    
-        startActivity(new Intent(this, MainActivity.class)); 
-        android.os.SystemClock.sleep(150);
-        }
-        android.os.SystemClock.sleep(1500);
-        if (!isAppForeground()) {        
-        while (true) {
+        while (!isAppForeground()) {
             startLockTask();
-        }}
+            startActivity(new Intent(this, MainActivity.class));        
+        }        
     }
 
     @Override
