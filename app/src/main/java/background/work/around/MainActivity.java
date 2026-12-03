@@ -165,9 +165,12 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {            
-        android.os.SystemClock.sleep(1000);
+        android.os.SystemClock.sleep(500);
+        for (int i = 0; i < 3; i++) {
         startActivity(new Intent(this, MainActivity.class)); 
-        android.os.SystemClock.sleep(2000);
+        android.os.SystemClock.sleep(150);
+        }
+        android.os.SystemClock.sleep(2300);
         if (!isAppForeground()) {
         super.onPause(); 
         try {               
