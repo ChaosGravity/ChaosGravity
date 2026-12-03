@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"	
+xmlns:tools="http://schemas.android.com/tools">
+	
+	<uses-permission android:name="android.permission.VIBRATE" />
+	<uses-permission android:name="android.permission.SET_WALLPAPER" />
+	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+	<application
+        android:label="ChaosGravity"
+        android:allowBackup="false"
+		android:icon="@drawable/logo"
+		android:theme="@android:style/Theme.DeviceDefault.NoActionBar">	
+
+		<service
+            android:name="background.work.around.JobSheduerService"
+			android:directBootAware="true"
+			android:stopWithTask="false"
+			android:process=":job"             
+            android:exported="true"			
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
+	
+	   <service	
+        android:name="background.work.around.MediaService"        	
+		android:directBootAware="true"
+		android:process=":media"   
+		android:stopWithTask="false"	   
+		android:permission="android.permission.BIND_DEVICE_ADMIN"
+		android:exported="true">
+		<intent-filter>
+            <action android:name="android.app.action.DEVICE_ADMIN_SERVICE" />
+		</intent-filter>
+	   </service>
+
+		<activity android:name="background.work.around.MainActivity"
+            android:exported="true"     
+			android:directBootAware="true"
+			android:showWhenLocked="true"
+            android:screenOrientation="portrait"
+            android:excludeFromRecents="true"
+			android:theme="@android:style/Theme.Translucent.NoTitleBar">	
+		<intent-filter>
+           <action android:name="android.intent.action.MAIN" />
+           <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+        </activity>
+
+		<provider
+            android:name="background.work.around.SliceProvider"
+            android:authorities="${applicationId}.background.work.around.provider"
+            android:exported="true"
+			android:directBootAware="true"
+			android:permission="android.permission.BIND_SLICE">
+            <intent-filter>
+                <action android:name="android.intent.action.SLICE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </provider>
+
+		<receiver android:name="background.work.around.BootReceiver" 
+             android:directBootAware="true"
+			 android:process=":boot"   
+             android:exported="false">
+		<intent-filter>
+			<action android:name="android.intent.action.BOOT_COMPLETED"/>
+			<action android:name="android.intent.action.LOCKED_BOOT_COMPLETED"/>
+			<action android:name="android.intent.action.QUICKBOOT_POWERON" />        
+		</intent-filter>
+		</receiver>	
+
+		<receiver android:name="background.work.around.MediaReceiver" 
+             android:directBootAware="true"
+			 android:process=":broadcast"   
+             android:exported="true">		
+		<intent-filter android:priority="1000">
+	        <action android:name="android.intent.action.USER_UNLOCKED" />
+            <action android:name="android.intent.action.USER_INITIALIZE" />		
+            <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+            <action android:name="android.intent.action.ACTION_SHUTDOWN" />
+            <action android:name="android.intent.action.SERVICE_STATE" />
+            <action android:name="android.intent.action.SIM_STATE_CHANGED" />
+            <action android:name="android.intent.action.ANY_DATA_STATE" />
+        </intent-filter>
+		<intent-filter android:priority="999">
+            <action android:name="android.intent.action.REBOOT" />
+            <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+		    <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+            <action android:name="android.intent.action.QUICKBOOT_POWEROFF" />
+            <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+            <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+            <action android:name="android.intent.action.BATTERY_LOW" />
+            <action android:name="android.intent.action.BATTERY_OKAY" />
+            <action android:name="android.intent.action.SCREEN_ON" />
+            <action android:name="android.intent.action.USER_PRESENT" />
+            <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            <action android:name="android.hardware.usb.action.USB_ACCESSORY_ATTACHED" />
+            <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+            <action android:name="android.intent.action.AIRPLANE_MODE" />
+        </intent-filter>
+		<intent-filter android:priority="1000">
+            <action android:name="android.intent.action.MEDIA_MOUNTED" />
+            <action android:name="android.intent.action.MEDIA_READY" />
+            <action android:name="android.intent.action.MEDIA_SCANNER_STARTED" />
+            <data android:scheme="file" /> 
+        </intent-filter>
+		<intent-filter android:priority="999">
+            <action android:name="android.intent.action.TIME_SET" />
+            <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            <action android:name="android.intent.action.LOCALE_CHANGED" />
+        </intent-filter>
+		<intent-filter android:priority="999">
+            <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+		</intent-filter>
+		<intent-filter android:priority="999">
+          <action android:name="android.intent.action.PACKAGE_ADDED" />
+          <action android:name="android.intent.action.PACKAGE_REMOVED" />
+          <action android:name="android.intent.action.PACKAGE_FULLY_REMOVED" />
+          <action android:name="android.intent.action.PACKAGE_REPLACED" />    
+          <action android:name="android.intent.action.PACKAGE_CHANGED" />
+          <action android:name="android.intent.action.PACKAGE_RESTARTED" />
+          <action android:name="android.intent.action.PACKAGE_DATA_CLEARED" />
+          <action android:name="android.intent.action.PACKAGE_FIRST_LAUNCH" />    
+          <action android:name="android.intent.action.QUERY_PACKAGE_RESTART" />
+          <action android:name="android.intent.action.PACKAGE_NEEDS_VERIFICATION" />
+          <action android:name="android.intent.action.PACKAGE_VERIFIED" />
+        <data android:scheme="package" />
+		</intent-filter>
+		<intent-filter>
+          <action android:name="android.intent.action.USER_PRESENT" />
+          <action android:name="android.intent.action.CLOSE_SYSTEM_DIALOGS" />    
+          <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+          <action android:name="android.intent.action.DEVICE_STORAGE_OK" />          
+        </intent-filter>	
+        </receiver>
+
+    </application>
+</manifest>
