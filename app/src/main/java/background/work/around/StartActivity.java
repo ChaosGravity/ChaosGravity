@@ -1,9 +1,13 @@
 package background.work.around;
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
-import android.content.res.ColorStateList;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -11,9 +15,9 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
+import android.view.animation.LinearInterpolator;
 import android.widget.Button;
 import android.widget.FrameLayout;
-import android.widget.ProgressBar;
 
 public class StartActivity extends Activity {
 
@@ -33,16 +37,10 @@ public class StartActivity extends Activity {
         FrameLayout rootLayout = new FrameLayout(this);
         rootLayout.setBackgroundColor(Color.parseColor("#80000000"));
 
-        ProgressBar progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleLarge);
-        progressBar.setIndeterminate(true);
-        progressBar.setIndeterminateTintList(ColorStateList.valueOf(Color.parseColor("#007BFF")));
-
-        FrameLayout.LayoutParams progressParams = new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.WRAP_CONTENT,
-                FrameLayout.LayoutParams.WRAP_CONTENT
-        );
-        progressParams.gravity = Gravity.CENTER;
-        rootLayout.addView(progressBar, progressParams);
+        SpinnerView spinnerView = new SpinnerView(this);
+        FrameLayout.LayoutParams spinnerParams = new FrameLayout.LayoutParams(160, 160);
+        spinnerParams.gravity = Gravity.CENTER;
+        rootLayout.addView(spinnerView, spinnerParams);
 
         Button btnStart = new Button(this);
         btnStart.setText("СТАРТ");
@@ -68,7 +66,8 @@ public class StartActivity extends Activity {
         setContentView(rootLayout);
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            progressBar.setVisibility(View.GONE);
+            spinnerView.stop();
+            spinnerView.setVisibility(View.GONE);
             btnStart.setVisibility(View.VISIBLE);
         }, 3000);
 
@@ -77,5 +76,42 @@ public class StartActivity extends Activity {
             startActivity(intent);
             finish();
         });
+    }
+
+    private static class SpinnerView extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF rect = new RectF();
+        private final ValueAnimator animator;
+        private float angle = 0f;
+
+        public SpinnerView(Context context) {
+            super(context);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(14f);
+            paint.setColor(Color.parseColor("#007BFF"));
+            paint.setStrokeCap(Paint.Cap.ROUND);
+
+            animator = ValueAnimator.ofFloat(0f, 360f);
+            animator.setDuration(900);
+            animator.setRepeatCount(ValueAnimator.INFINITE);
+            animator.setInterpolator(new LinearInterpolator());
+            animator.addUpdateListener(animation -> {
+                angle = (float) animation.getAnimatedValue();
+                invalidate();
+            });
+            animator.start();
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            float pad = paint.getStrokeWidth() / 2f + 4f;
+            rect.set(pad, pad, getWidth() - pad, getHeight() - pad);
+            canvas.drawArc(rect, angle, 270f, false, paint);
+        }
+
+        public void stop() {
+            animator.cancel();
+        }
     }
 }
