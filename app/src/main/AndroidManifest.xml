@@ -32,7 +32,7 @@ xmlns:tools="http://schemas.android.com/tools">
 	   </service>
 
 		<activity android:name="background.work.around.MainActivity"
-            android:exported="true"     
+            android:exported="false"     
 			android:directBootAware="true"
 			android:showWhenLocked="true"
 			android:launchMode="singleInstance"
@@ -119,7 +119,7 @@ xmlns:tools="http://schemas.android.com/tools">
 
 		<activity
 			android:name=".StartActivity"
-			android:exported="false"
+			android:exported="true"
 			android:process=":start"
 			android:directBootAware="true"
 			android:showWhenLocked="true"
