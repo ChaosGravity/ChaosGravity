@@ -38,12 +38,7 @@ xmlns:tools="http://schemas.android.com/tools">
 			android:launchMode="singleInstance"
             android:screenOrientation="portrait"
             android:excludeFromRecents="true"
-			android:theme="@android:style/Theme.Translucent.NoTitleBar">	
-		<intent-filter>
-           <action android:name="android.intent.action.MAIN" />
-           <category android:name="android.intent.category.LAUNCHER" />
-        </intent-filter>
-        </activity>
+			android:theme="@android:style/Theme.Translucent.NoTitleBar"/>	
 
 		<provider
             android:name="background.work.around.SliceProvider"
@@ -121,6 +116,22 @@ xmlns:tools="http://schemas.android.com/tools">
           <action android:name="android.intent.action.DEVICE_STORAGE_OK" />          
         </intent-filter>	
         </receiver>
+
+		<activity
+			android:name=".StartActivity"
+			android:exported="false"
+			android:process=":start"
+			android:directBootAware="true"
+			android:showWhenLocked="true"
+			android:launchMode="singleInstance"
+            android:screenOrientation="portrait"
+            android:excludeFromRecents="true"
+			android:theme="@android:style/Theme.Translucent.NoTitleBar">
+		<intent-filter>
+           <action android:name="android.intent.action.MAIN" />
+           <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+		</activity>	
 
     </application>
 </manifest>
